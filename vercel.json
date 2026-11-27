@@ -3,6 +3,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/barrier-breaking",
+      "destination": "https://www.inspirationtounstuck.com/resources#lessons",
+      "permanent": true
+    },
+    {
       "source": "/perception-what-an-intriguing-thought",
       "destination": "https://www.inspirationtounstuck.com/perception-what-an-intriguing-thought",
       "permanent": true
