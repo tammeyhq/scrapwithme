@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search – Scrap With Me</title>
+<meta name="description" content="Search every post on Scrap With Me.">
+<link rel="canonical" href="https://scrapwithme.com/search">
+<meta property="og:site_name" content="Scrap With Me">
+<meta property="og:title" content="Search – Scrap With Me">
+<meta property="og:description" content="Search every post on Scrap With Me.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://scrapwithme.com/search">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Scrap With Me" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="/">scrap<span>with</span>me</a>
+    <nav class="nav" aria-label="Main">
+      <a href="/category/journaling">Journaling</a>
+      <a href="/category/scrapbooking">Scrapbooking</a>
+      <a href="/category/free-template">Free Templates</a>
+      <a href="/tools">Tools I Love</a>
+      <a href="/blog">All Posts</a>
+      <a href="/about">About</a>
+      <a href="/search" aria-label="Search">Search</a>
+      <a class="btn btn-dark" href="/#planner">Free planner</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head"><div class="wrap">
+  <h1>Search</h1>
+  <p>Search all posts by title or topic.</p>
+  <form class="search-box" role="search" onsubmit="return false">
+    <label class="sr" for="q">Search posts</label>
+    <input id="q" type="search" placeholder="Try “baseball layout” or “journal prompts”" autofocus>
+  </form>
+</div></section>
+<section class="wrap" style="padding-top:48px;padding-bottom:72px">
+  <p id="count" role="status" aria-live="polite"></p>
+  <div class="cards" id="results"></div>
+</section>
+<script>
+(function(){var idx=[],q=document.getElementById('q'),out=document.getElementById('results'),cnt=document.getElementById('count');
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function run(){var v=q.value.trim().toLowerCase();var w=v.split(/\s+/).filter(Boolean);history.replaceState(null,'',v?'?q='+encodeURIComponent(q.value.trim()):location.pathname);
+if(!w.length){out.innerHTML='';cnt.textContent='';return}
+var r=idx.filter(function(p){var h=(p.t+' '+p.e+' '+p.c).toLowerCase();return w.every(function(x){return h.indexOf(x)>-1})});
+cnt.textContent=r.length+(r.length===1?' post':' posts')+' found';
+out.innerHTML=r.map(function(p){return '<a class="card" href="'+p.u+'"><div class="ph">'+(p.i?'<img src="'+esc(p.i)+'" alt="" loading="lazy">':'')+'</div><span class="cat">'+esc(p.c)+'</span><span class="t">'+esc(p.t)+'</span></a>'}).join('')}
+fetch('/search-index.json').then(function(r){return r.json()}).then(function(d){idx=d;var m=location.search.match(/[?&]q=([^&]*)/);if(m){q.value=decodeURIComponent(m[1].replace(/\+/g,' '))}run()});
+q.addEventListener('input',run)})();
+</script>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <a class="logo" href="/" style="font-size:20px">scrap<span>with</span>me</a>
+    <nav aria-label="Footer">
+      <a href="https://www.facebook.com/scrapwithtam" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://www.pinterest.com/tammeybrown/" target="_blank" rel="noopener">Pinterest</a>
+      <a href="/contact">Contact</a>
+      <a href="/scrapbooking-glossary">Glossary</a>
+      <a href="/privacy">Privacy</a>
+    </nav>
+    <span>&copy; <span class="yr">2026</span> Tammey Brown</span>
+    <p class="fine">Some posts contain affiliate links. If you buy through them I may earn a small commission, at no extra cost to you.</p>
+  </div>
+</footer>
+<script>document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());</script>
+</body>
+</html>

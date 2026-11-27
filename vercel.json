@@ -1,0 +1,26 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/", "has": [{ "type": "query", "key": "s", "value": "(?<q>.*)" }], "destination": "/search?q=:q", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/(shop|cart|checkout|my-account|work-with-me)", "destination": "/", "permanent": true },
+    { "source": "/(product|product-category|product-tag)/:path*", "destination": "/", "permanent": true },
+    { "source": "/tag/:path*", "destination": "/blog", "permanent": true },
+    { "source": "/author/:path*", "destination": "/about", "permanent": true },
+    { "source": "/page/:n", "destination": "/blog", "permanent": true },
+    { "source": "/category/(community|learning|how-to|family-tree|inspiration|portfolio|products)/:path*", "destination": "/blog", "permanent": true },
+    { "source": "/category/(community|learning|how-to|family-tree|inspiration|portfolio|products)", "destination": "/blog", "permanent": true },
+    { "source": "/:year(\\d{4})/:path*", "destination": "/blog", "permanent": true },
+    { "source": "/(feed|rss|comments/feed)", "destination": "/feed.xml", "permanent": true },
+    { "source": "/:slug/feed", "destination": "/:slug", "permanent": true },
+    { "source": "/:slug/amp", "destination": "/:slug", "permanent": true },
+    { "source": "/(sitemap_index.xml|wp-sitemap.xml|post-sitemap.xml|page-sitemap.xml|category-sitemap.xml)", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/glossary", "destination": "/scrapbooking-glossary", "permanent": true },
+    { "source": "/(wp-admin|wp-login.php|xmlrpc.php|wp-json)/:path*", "destination": "/", "permanent": false },
+    { "source": "/(wp-admin|wp-login.php|xmlrpc.php|wp-json)", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(wp-content|images)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+  ]
+}
