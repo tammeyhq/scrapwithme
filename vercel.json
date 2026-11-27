@@ -2,25 +2,183 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/", "has": [{ "type": "query", "key": "s", "value": "(?<q>.*)" }], "destination": "/search?q=:q", "permanent": true },
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/(shop|cart|checkout|my-account|work-with-me)", "destination": "/", "permanent": true },
-    { "source": "/(product|product-category|product-tag)/:path*", "destination": "/", "permanent": true },
-    { "source": "/tag/:path*", "destination": "/blog", "permanent": true },
-    { "source": "/author/:path*", "destination": "/about", "permanent": true },
-    { "source": "/page/:n", "destination": "/blog", "permanent": true },
-    { "source": "/category/(community|learning|how-to|family-tree|inspiration|portfolio|products)/:path*", "destination": "/blog", "permanent": true },
-    { "source": "/category/(community|learning|how-to|family-tree|inspiration|portfolio|products)", "destination": "/blog", "permanent": true },
-    { "source": "/:year(\\d{4})/:path*", "destination": "/blog", "permanent": true },
-    { "source": "/(feed|rss|comments/feed)", "destination": "/feed.xml", "permanent": true },
-    { "source": "/:slug/feed", "destination": "/:slug", "permanent": true },
-    { "source": "/:slug/amp", "destination": "/:slug", "permanent": true },
-    { "source": "/(sitemap_index.xml|wp-sitemap.xml|post-sitemap.xml|page-sitemap.xml|category-sitemap.xml)", "destination": "/sitemap.xml", "permanent": true },
-    { "source": "/glossary", "destination": "/scrapbooking-glossary", "permanent": true },
-    { "source": "/(wp-admin|wp-login.php|xmlrpc.php|wp-json)/:path*", "destination": "/", "permanent": false },
-    { "source": "/(wp-admin|wp-login.php|xmlrpc.php|wp-json)", "destination": "/", "permanent": false }
+    {
+      "source": "/perception-what-an-intriguing-thought",
+      "destination": "https://www.inspirationtounstuck.com/perception-what-an-intriguing-thought",
+      "permanent": true
+    },
+    {
+      "source": "/anxiety-real-or-just-a-feeling",
+      "destination": "https://www.inspirationtounstuck.com/anxiety-real-or-just-a-feeling",
+      "permanent": true
+    },
+    {
+      "source": "/feeling-stuck",
+      "destination": "https://www.inspirationtounstuck.com/feeling-stuck",
+      "permanent": true
+    },
+    {
+      "source": "/what-is-a-goal",
+      "destination": "https://www.inspirationtounstuck.com/what-is-a-goal",
+      "permanent": true
+    },
+    {
+      "source": "/burdens",
+      "destination": "https://www.inspirationtounstuck.com/burdens",
+      "permanent": true
+    },
+    {
+      "source": "/who-is-influenced-by-you",
+      "destination": "https://www.inspirationtounstuck.com/who-is-influenced-by-you",
+      "permanent": true
+    },
+    {
+      "source": "/job-hunting-career-seeking-what-next",
+      "destination": "https://www.inspirationtounstuck.com/job-hunting-career-seeking-what-next",
+      "permanent": true
+    },
+    {
+      "source": "/is-it-really-anger-or-something-else",
+      "destination": "https://www.inspirationtounstuck.com/is-it-really-anger-or-something-else",
+      "permanent": true
+    },
+    {
+      "source": "/boulders-or-pebbles",
+      "destination": "https://www.inspirationtounstuck.com/boulders-or-pebbles",
+      "permanent": true
+    },
+    {
+      "source": "/seeds-of-doubt",
+      "destination": "https://www.inspirationtounstuck.com/seeds-of-doubt",
+      "permanent": true
+    },
+    {
+      "source": "/the-starfish",
+      "destination": "https://www.inspirationtounstuck.com/the-starfish",
+      "permanent": true
+    },
+    {
+      "source": "/setting-goals",
+      "destination": "https://www.inspirationtounstuck.com/setting-goals",
+      "permanent": true
+    },
+    {
+      "source": "/confront",
+      "destination": "https://www.inspirationtounstuck.com/confront",
+      "permanent": true
+    },
+    {
+      "source": "/capture-2023-memories-ideas-and-titles",
+      "destination": "/capture-your-2026-memories",
+      "permanent": true
+    },
+    {
+      "source": "/paper-scrapbooking-2023",
+      "destination": "/paper-scrapbooking-2026",
+      "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "s",
+          "value": "(?<q>.*)"
+        }
+      ],
+      "destination": "/search?q=:q",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/(shop|cart|checkout|my-account|work-with-me)",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/(product|product-category|product-tag)/:path*",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/tag/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/author/:path*",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/page/:n",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/category/(community|learning|how-to|family-tree|inspiration|portfolio|products)/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/category/(community|learning|how-to|family-tree|inspiration|portfolio|products)",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/:year(\\d{4})/:path*",
+      "destination": "/blog",
+      "permanent": true
+    },
+    {
+      "source": "/(feed|rss|comments/feed)",
+      "destination": "/feed.xml",
+      "permanent": true
+    },
+    {
+      "source": "/:slug/feed",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/:slug/amp",
+      "destination": "/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/(sitemap_index.xml|wp-sitemap.xml|post-sitemap.xml|page-sitemap.xml|category-sitemap.xml)",
+      "destination": "/sitemap.xml",
+      "permanent": true
+    },
+    {
+      "source": "/glossary",
+      "destination": "/scrapbooking-glossary",
+      "permanent": true
+    },
+    {
+      "source": "/(wp-admin|wp-login.php|xmlrpc.php|wp-json)/:path*",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/(wp-admin|wp-login.php|xmlrpc.php|wp-json)",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/(wp-content|images)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }] }
+    {
+      "source": "/(wp-content|images)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    }
   ]
 }
